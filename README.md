@@ -87,6 +87,8 @@ Request Body:
 ```
 
 3. Delete Product By ID
+
+
    Method: DELETE
 
 ```bash
@@ -101,7 +103,6 @@ DELETE http://localhost:3000/api/products/1
 
 ## AI Tools Used
 
-- **ChatGPT**: Assisted with generating API routes and React components
 - **Figma**: Design reference for layout and styling
 - **Tailwind CSS IntelliSense**: Faster styling
 
