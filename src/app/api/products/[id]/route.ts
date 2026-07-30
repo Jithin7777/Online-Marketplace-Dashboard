@@ -8,7 +8,8 @@ const filePath = path.join(process.cwd(), "src/data/products.json");
 
 const products: Product[] = productsData.map((p) => ({
   ...p,
-  status: p.status === "active" || p.status === "out-of-stock" ? p.status : "active",
+  status:
+    p.status === "active" || p.status === "out-of-stock" ? p.status : "active",
 }));
 
 function saveProductsToFile() {
@@ -17,50 +18,28 @@ function saveProductsToFile() {
 
 export async function GET(
   req: NextRequest,
-  context: { params: Promise<{ id: string }> } 
+  context: { params: Promise<{ id: string }> },
 ) {
-  const params = await context.params; 
+  const params = await context.params;
   const { id } = params;
   const product = products.find((p) => p.id === id);
 
-  if (!product) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+  if (!product)
+    return NextResponse.json({ error: "Product not found" }, { status: 404 });
 
   return NextResponse.json(product);
 }
 
-// export async function PUT(
-//   req: NextRequest,
-//   context: { params: Promise<{ id: string }> }
-// ) {
-//   const params = await context.params; 
-//   const { id } = params;
-//   const index = products.findIndex((p) => p.id === id);
-
-//   if (index === -1) return NextResponse.json({ error: "Product not found" }, { status: 404 });
-
-//   const body = (await req.json()) as Partial<Product>;
-
-//   const validStatus: "active" | "out-of-stock" =
-//     body.status === "active" || body.status === "out-of-stock"
-//       ? body.status
-//       : products[index].status;
-
-//   products[index] = { ...products[index], ...body, status: validStatus };
-
-//   saveProductsToFile();
-
-//   return NextResponse.json(products[index]);
-// }
-
 export async function DELETE(
   req: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
-  const params = await context.params; 
+  const params = await context.params;
   const { id } = params;
   const index = products.findIndex((p) => p.id === id);
 
-  if (index === -1) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+  if (index === -1)
+    return NextResponse.json({ error: "Product not found" }, { status: 404 });
 
   const deletedProduct = products.splice(index, 1)[0];
   saveProductsToFile();
