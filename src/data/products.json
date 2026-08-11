@@ -1,19 +1,5 @@
 [
   {
-    "id": "1",
-    "name": "Apple iPhone 15",
-    "price": 999,
-    "stock": 20,
-    "category": "Electronics",
-    "status": "active",
-    "vendor": "Apple Store",
-    "description": "Latest iPhone model",
-    "createdAt": "2025-08-22T12:00:00Z",
-    "images": [
-      "https://via.placeholder.com/150"
-    ]
-  },
-  {
     "id": "3",
     "name": "Sony WH-1000XM5",
     "price": 350,

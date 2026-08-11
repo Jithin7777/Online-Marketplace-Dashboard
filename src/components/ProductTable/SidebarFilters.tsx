@@ -32,18 +32,19 @@ export const SidebarFilters: React.FC<SidebarFiltersProps> = ({
   clearAll,
 }) => (
   <div className="w-full lg:w-64 flex-shrink-0 border rounded-xl p-6 space-y-6 shadow-md bg-white">
-   <div className="relative w-full mb-2">  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-    <Search className="w-5 h-5" />
-  </span>
-
-  <input
-    type="text"
-    placeholder="Search by name or vendor"
-    value={searchQuery}
-    onChange={(e) => setSearchQuery(e.target.value)}
-    className="w-full border pl-10 pr-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-  />
-</div>
+    <div className="relative w-full mb-2">
+      {" "}
+      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <Search className="w-5 h-5" />
+      </span>
+      <input
+        type="text"
+        placeholder="Search by name or vendor"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full border pl-10 pr-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+    </div>
 
     <div className="flex justify-between items-center mt-5">
       <h3 className="text-lg font-semibold font-open-sans">Filters</h3>

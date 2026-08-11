@@ -120,7 +120,7 @@ export const Table: React.FC<TableProps> = ({
                 <TableCell>{p.vendor}</TableCell>
                 <TableCell>
                   <button
-                    onClick={() => onDelete(p.id)} // Make sure you pass onDelete prop
+                    onClick={() => onDelete(p.id)} 
                     className="bg-red-500 text-white px-1 py-1 rounded hover:bg-red-600 transition"
                   >
                     <Trash className="h-5 w-5" />

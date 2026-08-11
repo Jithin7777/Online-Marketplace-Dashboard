@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Home, Slash } from "lucide-react";
+import { Home } from "lucide-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
